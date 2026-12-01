@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>NFT KJSWOR — монитор подарков</title>
+<style>
+:root{--bg:#0b0e16;--panel:#141a28;--panel2:#1a2233;--text:#eef2ff;--muted:#8e9ab3;--line:#273149;--blue:#76a9ff;--cyan:#64dfd0;--purple:#b69aff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20294a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#79aaff,#a78bfa);display:grid;place-items:center;color:#10131d;font-weight:900;font-size:19px}
+h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}.status{border:1px solid #31544f;color:var(--cyan);background:#102722;padding:7px 11px;border-radius:99px;font-size:12px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#19243a,#17192c);margin-bottom:20px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:10px 0}.hero p{color:#b3bfd4;max-width:650px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 25px}.stat,.section,.gift{background:var(--panel);border:1px solid var(--line);border-radius:17px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:5px}
+.section{padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section h3{margin:0;font-size:18px}
+.controls{display:flex;gap:10px;margin-bottom:16px}.controls input,.controls select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:11px;min-width:0}.controls input{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.gift{padding:14px;min-width:0}.gift-top{display:flex;align-items:center;gap:12px}.art{width:62px;height:62px;border-radius:15px;background:linear-gradient(145deg,#364b77,#a68bd0);display:grid;place-items:center;font-size:27px;flex-shrink:0}.gift h4{margin:0;font-size:15px}.gift .muted{color:var(--muted);font-size:12px}.price{font-size:21px;font-weight:750;margin:14px 0 7px}.tag{display:inline-block;padding:4px 8px;border-radius:7px;background:#202b40;color:#b9d0ff;font-size:11px;margin:2px 3px 2px 0}.demo{color:#e6c68c;background:#342a1a;border:1px solid #5b4829;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:16px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:18px 14px 35px}.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.status{font-size:11px}.hero{padding:21px}.controls{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">K</div><div><h1>NFT KJSWOR</h1><div class="sub">Монитор Telegram-подарков</div></div></div>
+    <div class="status">● Макет сайта</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Панель мониторинга</div>
+    <h2>Информация о подарках — в одном месте</h2>
+    <p>Просматривай цены, характеристики и динамику коллекций. Подключение к Telegram-боту и реальным источникам данных можно добавить следующим этапом.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><small>Подарков в примере</small><strong id="total">3</strong></div>
+    <div class="stat"><small>Последнее обновление</small><strong style="font-size:18px">Демо-режим</strong></div>
+    <div class="stat"><small>Источник данных</small><strong style="font-size:18px">Не подключён</strong></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h3>Подарки</h3><span class="sub">Пример интерфейса</span></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Поиск по названию или модели…">
+      <select id="sort" aria-label="Сортировка"><option value="default">Без сортировки</option><option value="low">Цена: сначала ниже</option><option value="high">Цена: сначала выше</option></select>
+    </div>
+    <div class="grid" id="gifts">
+      <article class="gift" data-name="Plush Pepe Emerald" data-price="12.5">
+        <div class="gift-top"><div class="art">🐸</div><div><h4>Plush Pepe</h4><div class="muted">Коллекционный подарок</div></div></div>
+        <div class="price">12.5 TON</div><span class="tag">Модель: Emerald</span><span class="tag">Фон: Green</span><span class="tag">Символ: —</span>
+      </article>
+      <article class="gift" data-name="Durov Cap Midnight" data-price="8.2">
+        <div class="gift-top"><div class="art">🧢</div><div><h4>Durov's Cap</h4><div class="muted">Коллекционный подарок</div></div></div>
+        <div class="price">8.2 TON</div><span class="tag">Модель: Midnight</span><span class="tag">Фон: Blue</span><span class="tag">Символ: —</span>
+      </article>
+      <article class="gift" data-name="Toy Bear Classic" data-price="5.7">
+        <div class="gift-top"><div class="art">🧸</div><div><h4>Toy Bear</h4><div class="muted">Коллекционный подарок</div></div></div>
+        <div class="price">5.7 TON</div><span class="tag">Модель: Classic</span><span class="tag">Фон: Pink</span><span class="tag">Символ: —</span>
+      </article>
+    </div>
+    <div class="demo">Это демонстрационные карточки, не реальные предложения и не актуальные рыночные цены. Данные пока не подключены.</div>
+  </section>
+  <footer>NFT KJSWOR · Информационный монитор · Данные появятся после подключения API</footer>
+</div>
+<script>
+const search=document.getElementById('search'),sort=document.getElementById('sort'),grid=document.getElementById('gifts');
+function update(){
+ const cards=[...grid.children],q=search.value.trim().toLowerCase();
+ cards.sort((a,b)=>sort.value==='low'?+a.dataset.price-+b.dataset.price:sort.value==='high'?+b.dataset.price-+a.dataset.price:0);
+ cards.forEach(card=>{card.hidden=!card.dataset.name.toLowerCase().includes(q);grid.appendChild(card)});
+ document.getElementById('total').textContent=cards.filter(c=>!c.hidden).length;
+}
+search.addEventListener('input',update);sort.addEventListener('change',update);
+</script>
+</body>
+</html>
